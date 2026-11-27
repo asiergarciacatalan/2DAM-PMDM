@@ -1,0 +1,14 @@
+<section class="m-5 p-6 bg-white rounded-xl">
+  <h2 class="mb-2 text-3xl font-semibold text-gray-900">Ejercicio 4 · Imagen por defecto</h2>
+  <p class="mb-6 text-gray-700">Si la imagen no existe o no carga, appImagenPorDefecto pone una de reserva. Se puede indicar otra como valor de la directiva y no entra en bucle si la de reserva también falla.</p>
+
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+    @for (f of fotos; track f.titulo) {
+      <figure class="flex flex-col items-center text-center">
+        <img [src]="f.src" [appImagenPorDefecto]="f.reserva" [alt]="f.titulo"
+          class="w-28 h-28 mb-2 rounded-2xl object-cover bg-gray-100">
+        <figcaption class="text-sm text-gray-700">{{ f.titulo }}</figcaption>
+      </figure>
+    }
+  </div>
+</section>

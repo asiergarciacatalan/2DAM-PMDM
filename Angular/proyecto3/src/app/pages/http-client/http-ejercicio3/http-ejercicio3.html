@@ -1,0 +1,40 @@
+<div class="bg-gradient-to-bl from-blue-50 to-violet-50 min-h-screen flex items-start justify-center p-4">
+    <div class="container mx-auto">
+
+        <!-- Tarea voluntaria: selector de idioma para traducir los datos de la API -->
+        <div class="flex justify-end items-center mb-4">
+            <label for="idioma" class="mr-2 text-gray-700 font-medium">Idioma:</label>
+            <select id="idioma" (change)="cambiarIdioma($event)"
+                class="border border-gray-300 rounded-md px-3 py-1 bg-white text-gray-700">
+                @for (opcion of idiomas; track $index) {
+                <option [value]="opcion.codigo" [selected]="opcion.codigo === idioma()">{{ opcion.nombre }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
+            @if (listaProductos(); as productos) {
+                @for (producto of productos; track $index) {
+                <div class="bg-white rounded-lg border p-4 flex flex-col justify-between">
+                    <div>
+                        <img [src]="producto.thumbnail" [alt]="producto.title" class="w-full h-48 rounded-md object-cover">
+                        <div class="px-1 py-4">
+                            <div class="font-bold text-xl mb-2">{{ producto.title }}</div>
+                            <p class="text-gray-700 text-base">
+                                {{ producto.description }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-1 py-2">
+                        <a href="#" class="text-blue-500 hover:underline">Read More</a>
+                    </div>
+                </div>
+                } @empty {
+                <p class="col-span-full text-center text-gray-500 py-8">No hay productos disponibles</p>
+                }
+            } @else {
+                <p class="col-span-full text-center text-gray-500 py-8">Cargando productos...</p>
+            }
+        </div>
+    </div>
+</div>

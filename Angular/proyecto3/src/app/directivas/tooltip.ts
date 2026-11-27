@@ -1,93 +1,48 @@
 import { Directive, ElementRef, HostListener, inject, Input, Renderer2 } from '@angular/core';
 
-
+// Ejercicio 7: al pasar el ratón aparece un recuadro oscuro con un texto encima del elemento.
+// Uso: <button appTooltip="Imprime el carnet del alumno">Imprimir</button>
 @Directive({
-
- selector: '[appTooltip]',
-
+  selector: '[appTooltip]',
 })
-
 export class Tooltip {
 
+  // Texto del tooltip
+  @Input() appTooltip = '';
 
- @Input() appTooltip = '';
+  private el = inject(ElementRef);
+  private renderer = inject(Renderer2);
 
+  // Aquí guardamos el recuadro para poder quitarlo luego
+  private tooltip: any = null;
 
- private el = inject(ElementRef);
+  @HostListener('mouseenter') mostrar() {
+    // El elemento tiene que ser 'relative' para colocar el tooltip encima de él
+    this.renderer.setStyle(this.el.nativeElement, 'position', 'relative');
 
- private renderer = inject(Renderer2);
+    // Creamos el recuadro con su texto
+    this.tooltip = this.renderer.createElement('div');
+    this.renderer.appendChild(this.tooltip, this.renderer.createText(this.appTooltip));
 
- private tooltip: HTMLElement | null = null;
+    // Le damos estilos
+    this.renderer.setStyle(this.tooltip, 'position', 'absolute');
+    this.renderer.setStyle(this.tooltip, 'bottom', '110%');
+    this.renderer.setStyle(this.tooltip, 'left', '0');
+    this.renderer.setStyle(this.tooltip, 'backgroundColor', '#1B2F4D');
+    this.renderer.setStyle(this.tooltip, 'color', 'white');
+    this.renderer.setStyle(this.tooltip, 'padding', '4px 8px');
+    this.renderer.setStyle(this.tooltip, 'borderRadius', '6px');
+    this.renderer.setStyle(this.tooltip, 'fontSize', '12px');
+    this.renderer.setStyle(this.tooltip, 'whiteSpace', 'nowrap');
 
+    // Lo metemos dentro del elemento
+    this.renderer.appendChild(this.el.nativeElement, this.tooltip);
+  }
 
- @HostListener('mouseenter') mostrar() {
-
-   if (!this.appTooltip || this.tooltip) return;
-
-
-   const t = this.renderer.createElement('div');
-
-   this.renderer.appendChild(t, this.renderer.createText(this.appTooltip));
-
-
-   const r = this.el.nativeElement.getBoundingClientRect();
-
-   const estilos: Record<string, string> = {
-
-     position: 'fixed',
-
-     left: `${r.left + r.width / 2}px`,
-
-     top: `${r.top - 8}px`,
-
-     transform: 'translate(-50%, -100%)',
-
-     background: '#1B2F4D',
-
-     color: '#fff',
-
-     padding: '4px 8px',
-
-     'border-radius': '6px',
-
-     'font-size': '12px',
-
-     'white-space': 'nowrap',
-
-     'pointer-events': 'none',
-
-     'z-index': '1000'
-
-   };
-
-   Object.entries(estilos).forEach(([prop, valor]) => this.renderer.setStyle(t, prop, valor));
-
-
-   this.renderer.appendChild(document.body, t);
-
-   this.tooltip = t;
-
- }
-
-
- @HostListener('mouseleave') ocultar() {
-
-   if (this.tooltip) {
-
-     this.renderer.removeChild(document.body, this.tooltip);
-
-     this.tooltip = null;
-
-   }
-
- }
-
-
- ngOnDestroy() {
-
-   this.ocultar(); // si el elemento desaparece con el tooltip abierto
-
- }
-
+  @HostListener('mouseleave') ocultar() {
+    // Lo quitamos al salir el ratón
+    this.renderer.removeChild(this.el.nativeElement, this.tooltip);
+    this.tooltip = null;
+  }
 
 }

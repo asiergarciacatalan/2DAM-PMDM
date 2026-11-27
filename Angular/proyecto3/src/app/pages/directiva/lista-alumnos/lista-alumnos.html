@@ -1,0 +1,100 @@
+<section class="m-5 p-6 bg-white rounded-xl">
+  <h2 class="mb-2 text-3xl font-semibold text-gray-900">Reto final: ficha de alumnos</h2>
+  <p class="mb-6 text-gray-700">
+    Directivas usadas: appImagenPorDefecto, appResaltar, appCopiar, *appSoloRol, appTooltip,
+    *appMostrarSi, appMayusculas, appSoloNumeros y *appRepetir.
+  </p>
+
+  <!-- Selector de rol para probar *appSoloRol -->
+  <div class="flex flex-wrap items-center gap-4 mb-8">
+    <label class="text-sm font-medium text-gray-700">
+      Rol actual:
+      <select class="ml-2 border rounded px-2 py-1" (change)="cambiarRol($event)">
+        @for (r of roles; track r) {
+          <option [value]="r" [selected]="r === auth.rol()">{{ r }}</option>
+        }
+      </select>
+    </label>
+
+    <button class="px-3 py-1 text-sm text-white bg-red-600 rounded hover:bg-red-700"
+      appTooltip="Borra todos los alumnos para ver el mensaje vacío" (click)="vaciar()">
+      Vaciar lista
+    </button>
+
+    <!-- *appSoloRol: el admin ve el panel y los demás ven el aviso -->
+    <p *appSoloRol="['admin']" class="px-3 py-1 text-sm bg-purple-100 text-purple-800 rounded">
+      Panel de administración
+    </p>
+    <p *appSoloRol="['alumno', 'profesor']" class="px-3 py-1 text-sm bg-gray-100 text-gray-500 rounded">
+      Sin acceso al panel de administración
+    </p>
+  </div>
+
+  <!-- *appRepetir: pinta el contenido 5 veces usando el índice -->
+  <p class="mb-4 text-yellow-500">
+    <span *appRepetir="5; let i = index">★ {{ i + 1 }} </span>
+  </p>
+
+  <!-- *appMostrarSi: mensaje cuando no hay alumnos -->
+  <p *appMostrarSi="alumnos().length === 0" class="p-4 mb-6 text-center text-gray-600 bg-yellow-50 rounded-lg">
+    No hay alumnos
+  </p>
+  <p *appMostrarSi="alumnos().length > 0" class="mb-4 text-gray-700">Hay {{ alumnos().length }} alumnos</p>
+
+  <!-- Tarjetas de alumnos -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+    @for (alumno of alumnos(); track alumno.id) {
+      <article [appResaltar]="colorCurso(alumno.curso)"
+        class="flex flex-col items-center p-5 text-center rounded-2xl shadow-md transition-shadow hover:shadow-lg">
+        <img [src]="alumno.img" appImagenPorDefecto [alt]="alumno.nombre"
+          class="w-32 h-32 mb-4 rounded-2xl object-cover bg-gray-100">
+        <h3 class="text-lg font-semibold text-gray-900">{{ alumno.nombre }}</h3>
+        <p class="text-sm text-gray-600">{{ alumno.curso }}</p>
+
+        <!-- appCopiar: clic en el email para copiarlo -->
+        <span [appCopiar]="alumno.email" appTooltip="Haz clic para copiar"
+          class="mt-1 text-sm text-blue-700 underline">{{ alumno.email }}</span>
+
+        <div class="flex gap-2 mt-4">
+          <!-- *appSoloRol con lista de roles + appTooltip -->
+          <button *appSoloRol="['profesor', 'admin']" appTooltip="Edita los datos del alumno"
+            (click)="editar(alumno)"
+            class="px-3 py-1 text-sm text-white bg-purple-600 rounded hover:bg-purple-700">
+            Editar
+          </button>
+          <button *appSoloRol="['admin']" appTooltip="Elimina el alumno de la lista"
+            (click)="borrar(alumno.id)"
+            class="px-3 py-1 text-sm text-white bg-red-600 rounded hover:bg-red-700">
+            Borrar
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+
+  <!-- Formulario para añadir alumnos -->
+  <h3 class="mb-3 text-xl font-semibold text-gray-900">Añadir alumno</h3>
+  <form class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end"
+    (submit)="$event.preventDefault(); anadir(id, nombre, curso, email)">
+    <label class="text-sm text-gray-700">Nº de alumno
+      <input #id type="text" appSoloNumeros maxlength="6" placeholder="123456"
+        class="w-full mt-1 px-2 py-1 border rounded">
+    </label>
+    <label class="text-sm text-gray-700">Nombre y apellidos
+      <input #nombre type="text" appMayusculas placeholder="NOMBRE APELLIDOS"
+        class="w-full mt-1 px-2 py-1 border rounded">
+    </label>
+    <label class="text-sm text-gray-700">Curso
+      <select #curso class="w-full mt-1 px-2 py-1 border rounded">
+        <option>DAW-1</option>
+        <option>DAW-2</option>
+        <option>DAM-1</option>
+        <option>DAM-2</option>
+      </select>
+    </label>
+    <label class="text-sm text-gray-700">Email
+      <input #email type="email" placeholder="alumno@ejemplo.com" class="w-full mt-1 px-2 py-1 border rounded">
+    </label>
+    <button type="submit" class="px-4 py-2 text-white bg-purple-600 rounded hover:bg-purple-700">Añadir</button>
+  </form>
+</section>

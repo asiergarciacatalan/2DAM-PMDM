@@ -1,0 +1,10 @@
+<section class="m-5 p-6 bg-white rounded-xl">
+  <h2 class="mb-2 text-3xl font-semibold text-gray-900">Ejercicio 5 · Solo números</h2>
+  <p class="mb-6 text-gray-700">Prueba a escribir letras o símbolos: no aparecen. Borrar, Suprimir, Tab y las flechas sí funcionan. Si pegas "abc123def45" solo se queda "12345".</p>
+
+  <label class="block max-w-xs text-sm text-gray-700">Nº de alumno
+    <input type="text" appSoloNumeros maxlength="6" placeholder="123456" (input)="alEscribir($event)" (paste)="alEscribir($event)"
+      class="w-full mt-1 px-2 py-1 border rounded">
+  </label>
+  <p class="mt-3 text-sm text-gray-600">Valor actual: <strong>{{ valor() || '—' }}</strong></p>
+</section>

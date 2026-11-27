@@ -1,0 +1,12 @@
+<section class="m-5 p-6 bg-white rounded-xl">
+  <h2 class="mb-2 text-3xl font-semibold text-gray-900">Ejercicio 9 · Repetir N veces</h2>
+  <p class="mb-6 text-gray-700">*appRepetir recibe un número y pasa <code>index</code> en el contexto. Si cambia el número, limpia y vuelve a pintar.</p>
+
+  <label class="block mb-6 text-sm text-gray-700">Número de estrellas: <strong>{{ veces() }}</strong>
+    <input type="range" min="0" max="10" [value]="veces()" (input)="cambiar($event)" class="block w-64 mt-1">
+  </label>
+
+  <p class="text-2xl text-yellow-500">
+    <span *appRepetir="veces(); let i = index">★ {{ i + 1 }} </span>
+  </p>
+</section>

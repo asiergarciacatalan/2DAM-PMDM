@@ -1,0 +1,68 @@
+<section class="m-5 p-6 bg-white">
+  <h2 class="mb-2 text-3xl font-semibold text-gray-900">Control 2 - 2º DAM</h2>
+
+  <!-- ========== PRIMER COMPONENTE: los botones de colores ========== -->
+  <div class="rounded-2xl border border-dashed border-stone-200 bg-white m-5">
+    <h3 class="m-6 text-cyan-800 text-2xl">Selecciona un color para aplicarlo al componente situado debajo.</h3>
+    <p class="ml-6 mb-6">Muestra la lista de los colores que hayas ido seleccionando.</p>
+
+    <div class="py-8 px-9">
+      <div class="container-items">
+
+        <button class="item-color" style="--color: #e11d48" aria-color="#e11d48"
+          appColorFondo="#e11d48" [cuadro]="cuadro" (click)="seleccionarColor('#e11d48', 'Rojo')"></button>
+
+        <button class="item-color" style="--color: #f472b6" aria-color="#f472b6"
+          appColorFondo="#f472b6" [cuadro]="cuadro" (click)="seleccionarColor('#f472b6', 'Rosa')"></button>
+
+        <button class="item-color" style="--color: #fb923c" aria-color="#fb923c"
+          appColorFondo="#fb923c" [cuadro]="cuadro" (click)="seleccionarColor('#fb923c', 'Naranja')"></button>
+
+        <button class="item-color" style="--color: #facc15" aria-color="#facc15"
+          appColorFondo="#facc15" [cuadro]="cuadro" (click)="seleccionarColor('#facc15', 'Amarillo')"></button>
+
+        <button class="item-color" style="--color: #84cc16" aria-color="#84cc16"
+          appColorFondo="#84cc16" [cuadro]="cuadro" (click)="seleccionarColor('#84cc16', 'Verde lima')"></button>
+
+        <button class="item-color" style="--color: #10b981" aria-color="#10b981"
+          appColorFondo="#10b981" [cuadro]="cuadro" (click)="seleccionarColor('#10b981', 'Verde')"></button>
+
+        <button class="item-color" style="--color: #0ea5e9" aria-color="#0ea5e9"
+          appColorFondo="#0ea5e9" [cuadro]="cuadro" (click)="seleccionarColor('#0ea5e9', 'Azul claro')"></button>
+
+        <button class="item-color" style="--color: #3b82f6" aria-color="#3b82f6"
+          appColorFondo="#3b82f6" [cuadro]="cuadro" (click)="seleccionarColor('#3b82f6', 'Azul')"></button>
+
+        <button class="item-color" style="--color: #8b5cf6" aria-color="#8b5cf6"
+          appColorFondo="#8b5cf6" [cuadro]="cuadro" (click)="seleccionarColor('#8b5cf6', 'Violeta')"></button>
+
+        <button class="item-color" style="--color: #a78bfa" aria-color="#a78bfa"
+          appColorFondo="#a78bfa" [cuadro]="cuadro" (click)="seleccionarColor('#a78bfa', 'Lila')"></button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SEGUNDO COMPONENTE: la tarjeta ========== -->
+  <div class="rounded-2xl border border-dashed border-stone-200 bg-black m-5">
+    <div class="py-8 px-9">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+
+        <!-- El cuadrado que se pinta. #cuadro es su nombre -->
+        <div class="card">
+          <div class="card-info" #cuadro>
+            <p class="title">{{ nombreSeleccionado }}</p>
+          </div>
+        </div>
+
+        <!-- La lista de colores pulsados -->
+        <div>
+          @for (color of coloresPulsados; track $index) {
+          <p class="text-amber-100">{{ color }}</p>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

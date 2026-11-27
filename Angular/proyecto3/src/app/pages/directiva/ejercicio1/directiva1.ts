@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { AlumnosService } from '../../../service/alumnos-service';
-import { Resaltado } from '../../../directivas/resalto1';
+import { Resaltar } from '../../../directivas/resalto1';
 
 @Component({
-  imports: [Resaltado ],
+  imports: [Resaltar],
   selector: 'app-directiva1',
   styleUrl: './directiva1.css',
   templateUrl: './directiva1.html',

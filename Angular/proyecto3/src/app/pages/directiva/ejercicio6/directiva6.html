@@ -1,0 +1,17 @@
+<section class="m-5 p-6 bg-white rounded-xl">
+  <h2 class="mb-2 text-3xl font-semibold text-gray-900">Ejercicio 6 · Copiar al portapapeles</h2>
+  <p class="mb-6 text-gray-700">Haz clic en un email: se copia y aparece "¡Copiado!" en verde durante 1,5 segundos.</p>
+
+  <ul class="space-y-3">
+    @for (a of alumnos; track a.email) {
+      <li class="flex gap-4 items-center">
+        <span class="w-56 text-gray-900">{{ a.nombre }}</span>
+        <span [appCopiar]="a.email" class="text-blue-700 underline">{{ a.email }}</span>
+      </li>
+    }
+  </ul>
+
+  <label class="block mt-8 max-w-md text-sm text-gray-700">Pega aquí para comprobarlo
+    <input type="text" class="w-full mt-1 px-2 py-1 border rounded">
+  </label>
+</section>

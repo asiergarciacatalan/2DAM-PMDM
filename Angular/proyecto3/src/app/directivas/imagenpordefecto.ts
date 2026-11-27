@@ -1,34 +1,26 @@
 import { Directive, ElementRef, HostListener, inject, Input } from '@angular/core';
 
-
+// Ejercicio 4: si la imagen no carga, pone una de reserva.
+// Uso: <img [src]="alumno.img" appImagenPorDefecto>
+//      <img [src]="alumno.img" appImagenPorDefecto="/img/alumnos/101.svg">
 @Directive({
-
- selector: '[appImagePorDefecto]',
-
- standalone: true
-
+  selector: '[appImagenPorDefecto]',
 })
+export class ImagenPorDefecto {
 
-export class ImagePorDefecto {
+  // Imagen de reserva (opcional). Si no se pone, usamos sin-foto.svg
+  @Input() appImagenPorDefecto = '';
 
+  private el = inject(ElementRef);
 
- @Input() appImagenPorDefecto = '';
+  // Para no entrar en bucle si la imagen de reserva tampoco existe
+  private yaCambiada = false;
 
-
- private el = inject(ElementRef<HTMLImageElement>);
-
- private yaCambiada = false;
-
-
- @HostListener('error') alFallar() {
-
-   if (this.yaCambiada) return; // evita el bucle si la reserva tampoco existe
-
-   this.yaCambiada = true;
-
-   this.el.nativeElement.src = this.appImagenPorDefecto || '/img/avatar.webp';
-
- }
-
+  // El evento 'error' salta cuando la imagen no se puede cargar
+  @HostListener('error') alFallar() {
+    if (this.yaCambiada) return;
+    this.yaCambiada = true;
+    this.el.nativeElement.src = this.appImagenPorDefecto || '/img/alumnos/sin-foto.svg';
+  }
 
 }

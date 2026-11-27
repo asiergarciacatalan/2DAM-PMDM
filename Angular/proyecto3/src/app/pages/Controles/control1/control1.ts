@@ -19,19 +19,17 @@ export interface Tarea {
 export class Control1 {
   // Traemos el servicio con inject()
   servicio = inject(Control1Servicio);
-  listaTareas = this.servicio.listadoTareas;
 
-  // Botón +: suma 10% sin pasar de 100
+  // Pedimos la lista al servicio con su método
+  listaTareas = this.servicio.obtenerTareas();
+
+  // Botón +: el componente NO hace la cuenta, se lo pide al servicio
   sumarProgreso(tarea: Tarea) {
-    if (tarea.cumplido < 100) {
-      tarea.cumplido = tarea.cumplido + 10;
-    }
+    this.servicio.sumarProgreso(tarea);
   }
 
-  // Botón -: resta 10% sin bajar de 0
+  // Botón -: igual, se lo pide al servicio
   restarProgreso(tarea: Tarea) {
-    if (tarea.cumplido > 0) {
-      tarea.cumplido = tarea.cumplido - 10;
-    }
+    this.servicio.restarProgreso(tarea);
   }
 }

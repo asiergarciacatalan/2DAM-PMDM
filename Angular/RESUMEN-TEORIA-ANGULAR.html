@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teoría Angular para el examen</title>
+<style>
+  :root { --rojo:#c3002f; --azul:#1b4f9c; --texto:#1f2328; --gris:#59636e; --caja:#f6f8fa; --borde:#d1d9e0; --code:#0d1117; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--texto); font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .sub { color: var(--gris); margin: 0 0 20px; }
+  nav { background:var(--caja); border:1px solid var(--borde); border-radius:10px; padding:12px 18px; margin-bottom:24px; }
+  nav a { color:var(--azul); text-decoration:none; }
+  nav ol { margin:4px 0; columns:2; }
+  @media (max-width:640px){ nav ol{columns:1;} }
+  h2 { font-size: 22px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 3px solid var(--rojo); }
+  h2 span { display:inline-block; background:var(--rojo); color:#fff; border-radius:6px; padding:0 9px; margin-right:8px; font-size:17px; }
+  h3 { font-size:18px; margin:24px 0 8px; color:var(--azul); }
+  p, li { margin: 6px 0; }
+  ul, ol { padding-left: 22px; }
+  code { font-family: Consolas,"Cascadia Code",Menlo,monospace; font-size: 14px; background: var(--caja); border: 1px solid var(--borde); border-radius: 5px; padding: 1px 5px; }
+  pre { background: var(--code); color: #e6edf3; border-radius: 10px; padding: 14px 16px; overflow-x: auto; margin: 10px 0 14px; }
+  pre code { background:none; border:0; padding:0; color:inherit; font-size:14px; line-height:1.55; }
+  .file { display:inline-block; font-size:12px; font-weight:600; color:#fff; background:#444c56; border-radius:6px 6px 0 0; padding:2px 10px; margin-top:8px; }
+  .file + pre { margin-top:0; border-top-left-radius:0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 15px; }
+  th, td { border: 1px solid var(--borde); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--caja); }
+  .oro { background:#fff4e5; border-left:5px solid #f0883e; border-radius:8px; padding:12px 16px; margin:12px 0; }
+  .ok { background:#e9f7ef; border-left:5px solid #2da44e; border-radius:8px; padding:12px 16px; margin:12px 0; }
+  .mal { background:#fdecee; border-left:5px solid var(--rojo); border-radius:8px; padding:12px 16px; margin:12px 0; }
+  .profe { background:#eef4ff; border-left:5px solid var(--azul); border-radius:8px; padding:12px 16px; margin:12px 0; }
+  .profe b:first-child { color:var(--azul); }
+  .flujo { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:12px 0; }
+  .flujo div { background:var(--azul); color:#fff; border-radius:8px; padding:8px 12px; font-weight:600; font-size:14px; }
+  .flujo i { color:var(--gris); font-style:normal; font-weight:700; }
+  @media print { pre { white-space: pre-wrap; } h2,h3 { break-after: avoid; } pre, table, .profe { break-inside: avoid; } nav { display:none; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Teoría de Angular para el examen</h1>
+<p class="sub">Todo lo que entra hasta las directivas, explicado con tus proyectos. Las cajas azules son <b>respuestas preparadas</b> para cuando el profe te pregunte.</p>
+
+<nav><b>Índice</b>
+<ol>
+  <li><a href="#mapa">Tus proyectos → qué teoría hay en cada uno</a></li>
+  <li><a href="#angular">Qué es Angular y cómo está montado</a></li>
+  <li><a href="#componentes">Componentes</a></li>
+  <li><a href="#ts">TypeScript</a></li>
+  <li><a href="#binding">Data binding</a></li>
+  <li><a href="#flow">Control flow</a></li>
+  <li><a href="#rutas">Rutas</a></li>
+  <li><a href="#comunicacion">Padre e hijo</a></li>
+  <li><a href="#signals">Signals</a></li>
+  <li><a href="#ciclo">CICLO DE VIDA (muy preguntado)</a></li>
+  <li><a href="#servicios">SERVICIOS a fondo</a></li>
+  <li><a href="#directivas">DIRECTIVAS a fondo</a></li>
+  <li><a href="#defensa">Cómo defender código hecho con IA</a></li>
+</ol></nav>
+
+<!-- ============ 1 ============ -->
+<h2 id="mapa"><span>1</span>Tus proyectos → qué teoría hay en cada uno</h2>
+<table>
+  <tr><th>Proyecto / ejercicio</th><th>Teoría que demuestra</th></tr>
+  <tr><td><code>DAM-proyecto1angular</code>, <code>DAM-proyecto2</code></td><td>Estructura de un proyecto, componentes (head, footer, pag1-3), rutas y <code>router-outlet</code></td></tr>
+  <tr><td><code>DAM-proyecto03</code> (variables, funciones, clases, interfaces)</td><td>TypeScript + <code>@Input</code> (hijo1) y <code>@Output</code> (hijo2)</td></tr>
+  <tr><td><code>DAM-proyecto04</code> (5 ejercicios + Respuestas)</td><td><code>[(ngModel)]</code>, clases (CuentaBancaria) y varios hijos que emiten al padre</td></tr>
+  <tr><td><code>Proyecto_1</code> (padre / hijo)</td><td><b>Ciclo de vida</b>: ngOnInit, ngOnChanges, ngAfterViewInit, ngOnDestroy con setInterval</td></tr>
+  <tr><td><code>proyecto3</code> controlflow ej1 (reservas)</td><td><code>@if</code>, <code>@for</code>, <code>(ngModelChange)</code>, descuentos, tabla</td></tr>
+  <tr><td><code>proyecto3</code> controlflow ej2 (carrito)</td><td>Modales, <code>@empty</code>, <code>$event.stopPropagation()</code>, <code>splice</code></td></tr>
+  <tr><td><code>proyecto3</code> signal ej1s</td><td><code>signal</code>, <code>set</code>, leer con <code>()</code></td></tr>
+  <tr><td><code>proyecto3</code> signal ej2s, directiva1</td><td><b>Servicio</b> <code>AlumnosService</code> + <code>inject()</code></td></tr>
+  <tr><td><code>proyecto3</code> Control1 (tareas con + y −)</td><td><b>Servicio</b> <code>Control1Servicio</code> con datos compartidos, <code>@if/@else</code> en la tabla</td></tr>
+  <tr><td><code>proyecto3</code> Control2 (botones de colores)</td><td><b>Directiva</b> <code>appColorFondo</code>, variable de plantilla <code>#cuadro</code></td></tr>
+  <tr><td><code>proyecto3/directivas/</code> (9 directivas)</td><td><b>Directivas de atributo y estructurales</b> propias</td></tr>
+  <tr><td><code>proyecto3</code> app.ts, aside.ts</td><td><code>@HostListener('document:click')</code>, <code>ElementRef</code></td></tr>
+</table>
+
+<!-- ============ 2 ============ -->
+<h2 id="angular"><span>2</span>Qué es Angular y cómo está montado</h2>
+<ul>
+  <li><b>Angular</b> es un <b>framework</b> de Google para hacer aplicaciones web en <b>TypeScript</b>.</li>
+  <li>Hace <b>SPA</b> (<i>Single Page Application</i>): hay un solo <code>index.html</code> y Angular cambia el contenido sin recargar la página.</li>
+  <li>Todo se construye con <b>componentes</b> (piezas reutilizables).</li>
+  <li>Desde Angular 17 los componentes son <b>standalone</b>: no necesitan módulos (<code>NgModule</code>) y cada uno declara lo que usa en su <code>imports</code>.</li>
+  <li><b>Angular CLI</b> es la herramienta de terminal: <code>ng new</code> (proyecto), <code>ng serve</code> (arrancar), <code>ng g c</code> (componente), <code>ng g s</code> (servicio), <code>ng g d</code> (directiva).</li>
+</ul>
+
+<h3>Archivos importantes del proyecto</h3>
+<table>
+  <tr><th>Archivo</th><th>Qué hace</th></tr>
+  <tr><td><code>index.html</code></td><td>La única página HTML. Tiene <code>&lt;app-root&gt;</code>, donde se mete toda la app</td></tr>
+  <tr><td><code>main.ts</code></td><td>Punto de entrada: arranca la app con <code>bootstrapApplication(App, appConfig)</code></td></tr>
+  <tr><td><code>app.config.ts</code></td><td>Configuración global: los <b>providers</b> (por ejemplo <code>provideRouter(routes)</code>)</td></tr>
+  <tr><td><code>app.routes.ts</code></td><td>Lista de rutas: qué componente sale en cada dirección</td></tr>
+  <tr><td><code>app.ts / app.html</code></td><td>Componente raíz (el esqueleto: header, menú, <code>router-outlet</code>)</td></tr>
+  <tr><td><code>angular.json</code></td><td>Configuración del proyecto para la CLI (estilos, assets, build)</td></tr>
+  <tr><td><code>package.json</code></td><td>Dependencias (librerías) y scripts (<code>npm start</code>)</td></tr>
+  <tr><td><code>node_modules/</code></td><td>Las librerías descargadas con <code>npm install</code></td></tr>
+</table>
+
+<div class="profe"><b>Si te pregunta "¿cómo arranca una app de Angular?":</b><br>
+"El navegador carga <code>index.html</code>, que tiene la etiqueta <code>&lt;app-root&gt;</code>. Se ejecuta <code>main.ts</code>, que llama a <code>bootstrapApplication</code> con el componente <code>App</code> y la configuración de <code>app.config.ts</code>. Angular pinta <code>App</code> dentro de <code>app-root</code> y, según la ruta, mete la página que toque en el <code>router-outlet</code>."</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="componentes"><span>3</span>Componentes</h2>
+<p>Un componente es una <b>clase de TypeScript</b> con el <b>decorador</b> <code>@Component</code>. Tiene 3 archivos: <code>.ts</code> (lógica), <code>.html</code> (plantilla o vista) y <code>.css</code> (estilos).</p>
+<div class="file">directiva1.ts (tuyo)</div>
+<pre><code>@Component({
+  imports: [Resaltado],             // lo que usa su HTML
+  selector: 'app-directiva1',       // nombre de etiqueta
+  styleUrl: './directiva1.css',
+  templateUrl: './directiva1.html',
+})
+export class Directiva1 { ... }</code></pre>
+<table>
+  <tr><th>Propiedad</th><th>Qué es</th></tr>
+  <tr><td><code>selector</code></td><td>Etiqueta para usarlo en otro HTML: <code>&lt;app-directiva1&gt;</code></td></tr>
+  <tr><td><code>templateUrl</code></td><td>Su HTML</td></tr>
+  <tr><td><code>styleUrl</code></td><td>Su CSS (solo le afecta a él: los estilos están <b>encapsulados</b>)</td></tr>
+  <tr><td><code>imports</code></td><td>Componentes, directivas y módulos que usa su HTML (<code>FormsModule</code>, hijos, directivas propias)</td></tr>
+</table>
+<div class="oro"><b>Decorador</b> = la "etiqueta" que empieza por <code>@</code> y le dice a Angular qué es esa clase: <code>@Component</code> (componente), <code>@Directive</code> (directiva), <code>@Injectable</code> (servicio), <code>@Input</code>, <code>@Output</code>, <code>@HostListener</code>…</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="ts"><span>4</span>TypeScript</h2>
+<ul>
+  <li>Es <b>JavaScript con tipos</b>. Se compila (transpila) a JavaScript, porque el navegador no entiende TypeScript.</li>
+  <li><b>Tipos básicos:</b> <code>string</code>, <code>number</code>, <code>boolean</code>, <code>any</code> (cualquier cosa, evítalo), <code>void</code> (no devuelve nada), arrays <code>string[]</code>.</li>
+  <li><b>Interface</b>: el <b>molde</b> de un objeto. Solo dice qué campos tiene y no crea objetos. Ejemplo: tu <code>Tarea</code> en control1.</li>
+  <li><b>Clase</b>: molde con datos <b>y</b> métodos, y se crean objetos con <code>new</code>. Ejemplo: <code>CuentaBancaria</code>.</li>
+  <li><b>Constructor</b>: método que se ejecuta al hacer <code>new</code>.</li>
+  <li><code>let</code> (variable que cambia), <code>const</code> (no cambia). Dentro de una clase, las propiedades van sin <code>let</code>.</li>
+  <li><code>?</code> en un campo = opcional. <code>!</code> = "te prometo que tendrá valor".</li>
+</ul>
+<div class="profe"><b>"¿Diferencia entre interface y clase?"</b><br>"La interface solo define la forma de un objeto para que TypeScript compruebe los tipos; no tiene código y desaparece al compilar. La clase tiene propiedades y métodos, y con <code>new</code> crea objetos reales, como mi <code>CuentaBancaria</code> con <code>ingresar()</code> y <code>retirar()</code>."</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="binding"><span>5</span>Data binding (enlace de datos)</h2>
+<p>Es cómo se comunican el <code>.ts</code> y el <code>.html</code>. Hay <b>4 tipos</b>:</p>
+<table>
+  <tr><th>Tipo</th><th>Sintaxis</th><th>Sentido</th><th>Tu ejemplo</th></tr>
+  <tr><td>Interpolación</td><td><code>{{ dato }}</code></td><td>TS → vista</td><td><code>{{ tarea.nombre }}</code></td></tr>
+  <tr><td>Property binding</td><td><code>[propiedad]="dato"</code></td><td>TS → vista</td><td><code>[src]="alumno.img"</code></td></tr>
+  <tr><td>Event binding</td><td><code>(evento)="metodo()"</code></td><td>vista → TS</td><td><code>(click)="sumarProgreso(tarea)"</code></td></tr>
+  <tr><td>Two-way binding</td><td><code>[(ngModel)]="dato"</code></td><td>en los dos sentidos</td><td><code>[(ngModel)]="nombre"</code> (requiere <code>FormsModule</code>)</td></tr>
+</table>
+<p><b>Variable de plantilla</b> <code>#nombre</code>: le da un nombre a un elemento del HTML para usarlo en otro sitio del mismo HTML. En tu Control2, <code>&lt;div #cuadro&gt;</code> se pasa a la directiva con <code>[cuadro]="cuadro"</code>.</p>
+
+<!-- ============ 6 ============ -->
+<h2 id="flow"><span>6</span>Control flow</h2>
+<ul>
+  <li><code>@if (cond) { } @else if { } @else { }</code>: muestra u oculta según una condición. En Control1: verde si <code>cumplido &gt;= 50</code> y rojo si no.</li>
+  <li><code>@for (x of lista; track x.id) { }</code>: repite por cada elemento. <b><code>track</code> es obligatorio</b> porque le dice a Angular cómo identificar cada elemento para no repintar todo.</li>
+  <li><code>@empty { }</code>: lo que sale si la lista está vacía.</li>
+  <li><code>@switch (v) { @case ('a') { } @default { } }</code>: según el valor.</li>
+  <li>Variables del <code>@for</code>: <code>$index</code>, <code>$first</code>, <code>$last</code>, <code>$even</code>, <code>$odd</code>, <code>$count</code>.</li>
+</ul>
+<div class="oro">Antes se hacía con las <b>directivas estructurales</b> <code>*ngIf</code>, <code>*ngFor</code> y <code>*ngSwitch</code>. El control flow con <code>@</code> es la forma nueva (Angular 17+). Es más rápido y no hay que importar nada.</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="rutas"><span>7</span>Rutas (router)</h2>
+<ul>
+  <li><code>app.routes.ts</code>: array de objetos <code>{ path, component }</code>.</li>
+  <li><code>{ path: '', redirectTo: 'inicio', pathMatch: 'full' }</code> = página por defecto.</li>
+  <li><code>{ path: '**', ... }</code> = cualquier ruta que no existe (404). Va <b>la última</b>.</li>
+  <li><code>&lt;router-outlet&gt;</code> = el hueco donde se pinta la página (en tu proyecto3 está en <code>body.html</code>).</li>
+  <li><code>routerLink="/inicio"</code> navega sin recargar. Con <code>href</code> se recargaría toda la app.</li>
+  <li>Se activa en <code>app.config.ts</code> con <code>provideRouter(routes)</code>.</li>
+  <li>Si dos clases se llaman igual: <code>import { Ejercicio3 as Ejercicio3s }</code> (lo hiciste tú en proyecto3).</li>
+</ul>
+
+<!-- ============ 8 ============ -->
+<h2 id="comunicacion"><span>8</span>Comunicación padre ↔ hijo</h2>
+<table>
+  <tr><th></th><th><code>@Input</code></th><th><code>@Output</code></th></tr>
+  <tr><td>Dirección</td><td>Padre → hijo</td><td>Hijo → padre</td></tr>
+  <tr><td>En el hijo</td><td><code>@Input() nombreHijo: string = '';</code></td><td><code>@Output() guardarmensaje = new EventEmitter&lt;string&gt;();</code><br><code>this.guardarmensaje.emit('Usuario guardado');</code></td></tr>
+  <tr><td>En el padre (.html)</td><td><code>&lt;app-hijo1 [nombreHijo]="mensaje"&gt;</code></td><td><code>&lt;app-hijo2 (guardarmensaje)="procesarGuardado($event)"&gt;</code></td></tr>
+  <tr><td>Proyecto</td><td>DAM-proyecto03 hijo1</td><td>DAM-proyecto03 hijo2 / DAM-proyecto04</td></tr>
+</table>
+<p><code>EventEmitter</code> = objeto que emite eventos propios. <code>$event</code> = el dato que se mandó con <code>emit()</code>.</p>
+<p>Si los dos componentes <b>no son padre e hijo</b>, se comunican con un <b>servicio</b> (apartado 11).</p>
+
+<!-- ============ 9 ============ -->
+<h2 id="signals"><span>9</span>Signals</h2>
+<ul>
+  <li>Un <b>signal</b> es una variable <b>reactiva</b>: cuando cambia, Angular actualiza automáticamente lo que depende de ella.</li>
+  <li>Crear: <code>lista = signal&lt;Alumno[]&gt;([])</code>. Leer: <code>lista()</code>. Cambiar: <code>set(valor)</code> o <code>update(v =&gt; nuevo)</code>.</li>
+  <li><code>computed(() =&gt; ...)</code> = valor derivado que se recalcula solo (por ejemplo, el total). Solo lectura.</li>
+  <li>Con arrays: no hagas <code>push</code> sobre el array del signal. Crea uno nuevo (<code>[...lista, nuevo]</code>) para que Angular detecte el cambio.</li>
+</ul>
+
+<!-- ============ 10 ============ -->
+<h2 id="ciclo"><span>10</span>CICLO DE VIDA (pregunta favorita del profe)</h2>
+<p>Desde que un componente <b>nace</b> hasta que <b>muere</b>, Angular llama automáticamente a unos métodos llamados <b>hooks</b> (ganchos). Tú no los llamas; solo los escribes si necesitas hacer algo en ese momento.</p>
+
+<div class="flujo">
+  <div>constructor</div><i>→</i><div>ngOnChanges</div><i>→</i><div>ngOnInit</div><i>→</i><div>ngDoCheck</div><i>→</i><div>ngAfterContentInit</div><i>→</i><div>ngAfterViewInit</div><i>→</i><div>ngOnDestroy</div>
+</div>
+
+<table>
+  <tr><th>Hook</th><th>Cuándo se ejecuta</th><th>Para qué sirve</th></tr>
+  <tr><td><code>constructor</code></td><td>Al crear la clase (antes de todo)</td><td>Inyectar servicios. Aún <b>no</b> tiene los <code>@Input</code></td></tr>
+  <tr><td><code>ngOnChanges</code></td><td>Antes de ngOnInit y cada vez que el padre cambia un <code>@Input</code></td><td>Reaccionar a datos nuevos del padre (<code>SimpleChanges</code>)</td></tr>
+  <tr><td><code>ngOnInit</code></td><td><b>Una vez</b>, cuando ya tiene los <code>@Input</code></td><td>Inicializar: cargar datos del servicio, arrancar temporizadores</td></tr>
+  <tr><td><code>ngDoCheck</code></td><td>En cada detección de cambios</td><td>Detección manual (casi no se usa)</td></tr>
+  <tr><td><code>ngAfterContentInit</code></td><td>Cuando el contenido proyectado (<code>ng-content</code>) está listo</td><td>Poco usado</td></tr>
+  <tr><td><code>ngAfterViewInit</code></td><td>Cuando su HTML (y el de sus hijos) ya está pintado</td><td>Tocar elementos del HTML</td></tr>
+  <tr><td><code>ngOnDestroy</code></td><td>Justo antes de destruirse</td><td><b>Limpiar</b>: <code>clearInterval</code>, cancelar suscripciones, quitar tooltips</td></tr>
+</table>
+<p>(También existen <code>ngAfterContentChecked</code> y <code>ngAfterViewChecked</code>, que se ejecutan tras cada revisión.)</p>
+
+<h3>¿Cuándo nace y muere un componente?</h3>
+<ul>
+  <li><b>Nace</b> cuando navegas a su ruta, cuando un <code>@if</code> se vuelve <code>true</code> o cuando un <code>@for</code> añade un elemento.</li>
+  <li><b>Muere</b> cuando navegas a otra ruta, cuando el <code>@if</code> pasa a <code>false</code> o cuando el elemento se quita de la lista del <code>@for</code>.</li>
+</ul>
+
+<h3>Tu ejemplo: Proyecto_1 (padre con botón mostrar/ocultar el hijo)</h3>
+<ol>
+  <li>Pulsas "mostrar" → <code>esVisible = true</code> → el <code>@if</code> crea el hijo.</li>
+  <li><b>constructor</b> → consola "Constructor ejecutado".</li>
+  <li><b>ngOnChanges</b> → recibe <code>nombre</code> del padre.</li>
+  <li><b>ngOnInit</b> → guarda la fecha y arranca el <code>setInterval</code> del contador.</li>
+  <li><b>ngAfterViewInit</b> → "Vista completamente renderizada".</li>
+  <li>Escribes en el input del padre → cambia <code>[nombre]</code> → <b>ngOnChanges</b> otra vez (solo ese).</li>
+  <li>Pulsas "ocultar" → el <code>@if</code> lo quita → <b>ngOnDestroy</b> → <code>clearInterval</code>. Si no lo limpias, el contador seguiría en memoria (<b>fuga de memoria</b>).</li>
+</ol>
+
+<h3>Ciclo de vida de un SERVICIO y de una DIRECTIVA</h3>
+<ul>
+  <li><b>Servicio con <code>providedIn: 'root'</code></b>: se crea <b>la primera vez que alguien lo inyecta</b> y vive <b>toda la vida de la app</b>. Es <b>una sola instancia</b> (singleton). No muere al cambiar de página.</li>
+  <li><b>Directiva</b>: tiene el mismo ciclo de vida que el elemento al que está pegada. Nace con él y muere con él. Por eso tu <code>Tooltip</code> tiene <code>ngOnDestroy()</code>: si el elemento desaparece con el tooltip abierto, lo borra para que no se quede flotando.</li>
+</ul>
+
+<div class="profe"><b>"Explícame el ciclo de vida de tu Control1":</b><br>
+"Cuando navego a <code>/control1</code>, Angular crea el componente. Al construirse, con <code>inject()</code> recibe <code>Control1Servicio</code>; si es la primera vez, Angular crea el servicio en ese momento. Luego <code>listaTareas</code> apunta al array del servicio y se pinta la tabla. Al pulsar + o − cambio el <code>cumplido</code> de esa tarea. Cuando me voy a otra página, el componente se <b>destruye</b>, pero el <b>servicio sigue vivo</b>. Por eso, si vuelvo a <code>/control1</code>, los porcentajes siguen como los dejé: el componente es nuevo, pero los datos están en el servicio."</div>
+
+<!-- ============ 11 ============ -->
+<h2 id="servicios"><span>11</span>SERVICIOS a fondo</h2>
+
+<h3>¿Qué es un servicio? (explicado fácil)</h3>
+<p>Es una <b>clase que guarda datos o lógica que no es de una sola pantalla</b>. Piensa en el bar: cada camarero (componente) atiende su zona, pero <b>la cocina (servicio) es una sola</b> y la usan todos. Si un camarero cambia algo en la cocina, los demás lo ven.</p>
+
+<h3>¿Para qué sirve?</h3>
+<ol>
+  <li><b>Compartir datos</b> entre componentes que no son padre e hijo (por ejemplo, un carrito que se ve en el header y en la página del carrito).</li>
+  <li><b>Sacar la lógica y los datos del componente</b>. El componente solo se encarga de mostrar; los datos y las peticiones HTTP van en el servicio. Así el código está más ordenado y se reutiliza.</li>
+  <li><b>Una única fuente de verdad</b>: los datos están en un solo sitio.</li>
+</ol>
+
+<h3>Cómo se crea</h3>
+<div class="file">Terminal</div>
+<pre><code>ng g s service/alumnos</code></pre>
+<div class="file">alumnos-service.ts (tuyo)</div>
+<pre><code>import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'          // un solo servicio para toda la app
+})
+export class AlumnosService {
+  obtenerAlumnos() {
+    return [ { nombre: 'Aitor', ... }, ... ];
+  }
+}</code></pre>
+<table>
+  <tr><th>Parte</th><th>Qué significa</th></tr>
+  <tr><td><code>@Injectable</code></td><td>Decorador que dice "esta clase se puede <b>inyectar</b>" (Angular la puede dar a quien la pida)</td></tr>
+  <tr><td><code>providedIn: 'root'</code></td><td>Se registra en el inyector raíz, así que hay <b>una sola instancia para toda la app</b> (singleton). No hace falta ponerlo en <code>providers</code></td></tr>
+</table>
+
+<h3>Cómo se usa: inyección de dependencias</h3>
+<p><b>Inyección de dependencias</b> = el componente <b>no crea</b> el servicio con <code>new</code>, sino que se lo <b>pide</b> a Angular y Angular se lo da. Así todos comparten el mismo servicio.</p>
+<div class="file">directiva1.ts (tuyo): forma moderna con inject()</div>
+<pre><code>import { inject } from '@angular/core';
+
+export class Directiva1 {
+  alumnoservice = inject(AlumnosService);
+  alumnos = this.alumnoservice.obtenerAlumnos();
+}</code></pre>
+<div class="file">Forma clásica: en el constructor (hacen lo mismo)</div>
+<pre><code>export class Directiva1 {
+  alumnos: Alumno[] = [];
+  constructor(private alumnoservice: AlumnosService) {
+    this.alumnos = this.alumnoservice.obtenerAlumnos();
+  }
+}</code></pre>
+
+<h3>Tus dos servicios, comparados</h3>
+<table>
+  <tr><th></th><th><code>AlumnosService</code></th><th><code>Control1Servicio</code></th></tr>
+  <tr><td>Qué tiene</td><td>Un <b>método</b> <code>obtenerAlumnos()</code> que devuelve un array nuevo cada vez</td><td>Una <b>propiedad</b> <code>listadoTareas</code> (un array guardado)</td></tr>
+  <tr><td>Quién lo usa</td><td>ejercicio2s y directiva1</td><td>Control1</td></tr>
+  <tr><td>¿Se comparten cambios?</td><td>No: cada llamada devuelve una lista nueva</td><td><b>Sí</b>: el componente modifica el mismo array que guarda el servicio</td></tr>
+</table>
+
+<div class="mal"><b>¿Por qué <code>new AlumnosService()</code> está mal?</b> Porque crearías <b>otro</b> servicio distinto y ya no compartirías los datos con el resto de componentes. Además rompes la inyección de dependencias.</div>
+
+<div class="profe"><b>"¿Por qué has usado un servicio y no has puesto los datos en el componente?"</b><br>
+"Porque así separo los datos de la vista: el componente solo muestra y el servicio guarda los datos. Además los reutilizo: <code>AlumnosService</code> lo usan ejercicio2s y directiva1 sin copiar la lista. Con <code>providedIn: 'root'</code> hay una sola instancia, así que si un componente cambia los datos, los demás ven el cambio."</div>
+
+<!-- ============ 12 ============ -->
+<h2 id="directivas"><span>12</span>DIRECTIVAS a fondo</h2>
+
+<h3>¿Qué es una directiva? (explicado fácil)</h3>
+<p>Una directiva es una <b>clase que le añade un comportamiento a un elemento HTML que ya existe</b>. Es como una <b>pegatina con superpoderes</b>: se la pegas a un <code>&lt;div&gt;</code>, un <code>&lt;input&gt;</code> o un <code>&lt;button&gt;</code> y ese elemento empieza a hacer algo nuevo (resaltarse, poner mayúsculas, aceptar solo números…).</p>
+
+<h3>Los 3 tipos de directivas</h3>
+<table>
+  <tr><th>Tipo</th><th>Qué hace</th><th>Ejemplos de Angular</th><th>Tuyas</th></tr>
+  <tr><td><b>Componentes</b></td><td>Directivas <b>con plantilla</b> (HTML propio)</td><td>Cualquier <code>@Component</code></td><td>Control1, Directiva1…</td></tr>
+  <tr><td><b>De atributo</b></td><td>Cambian el <b>aspecto o comportamiento</b> de un elemento, pero no lo crean ni lo quitan</td><td><code>ngClass</code>, <code>ngStyle</code>, <code>ngModel</code></td><td>appResaltado, appMayusculas, appSoloNumeros, appTooltip, appCopiar, appColorFondo, appImagePorDefecto</td></tr>
+  <tr><td><b>Estructurales</b></td><td><b>Añaden o quitan elementos</b> del HTML. Se usan con <code>*</code></td><td><code>*ngIf</code>, <code>*ngFor</code>, <code>*ngSwitch</code> (hoy <code>@if</code>, <code>@for</code>)</td><td>appMostrarSi, appRepetir</td></tr>
+</table>
+<div class="oro"><b>Diferencia clave:</b> componente = tiene su propio HTML. Directiva = <b>no</b> tiene HTML, se pega a uno que ya existe.</div>
+
+<h3>Las piezas de una directiva (con tu <code>Resaltado</code>)</h3>
+<div class="file">directivas/resalto1.ts (tuyo)</div>
+<pre><code>@Directive({
+  selector: '[appResaltado]'        // ① entre corchetes = se usa como ATRIBUTO
+})
+export class Resaltado {
+  @Input() appResaltado = '';        // ② recibe el valor: appResaltado="yellow"
+  @Input() colorTexto = '';          // ② otro dato: colorTexto="white"
+
+  private element = inject(ElementRef);   // ③ el elemento HTML real
+  private renderer = inject(Renderer2);   // ④ la herramienta para modificarlo
+
+  @HostListener('mouseenter') onMouseEnter() {     // ⑤ escucha eventos del elemento
+    this.renderer.setStyle(this.element.nativeElement, 'backgroundColor', this.appResaltado || '#DDD');
+  }
+
+  @HostListener('mouseleave') onMouseLeave() {
+    this.renderer.removeStyle(this.element.nativeElement, 'backgroundColor');
+  }
+}</code></pre>
+<div class="file">directiva1.html: cómo se usa</div>
+<pre><code>&lt;div appResaltado="yellow" colorTexto="white"&gt; ... &lt;/div&gt;</code></pre>
+<p>Y en el componente que la usa: <code>imports: [Resaltado]</code>.</p>
+
+<table>
+  <tr><th>#</th><th>Pieza</th><th>Qué hace (fácil)</th></tr>
+  <tr><td>①</td><td><code>selector: '[appX]'</code></td><td>El nombre de la "pegatina". Los <b>corchetes</b> significan "se aplica a cualquier elemento que tenga el atributo appX". Se pone prefijo <code>app</code> para no chocar con atributos de HTML</td></tr>
+  <tr><td>②</td><td><code>@Input()</code></td><td>Le pasa datos desde el HTML. Si el input se llama <b>igual que el selector</b>, el valor va directamente en el atributo: <code>appResaltado="yellow"</code></td></tr>
+  <tr><td>③</td><td><code>ElementRef</code></td><td>Referencia al <b>elemento HTML</b> donde está pegada la directiva. <code>.nativeElement</code> es el elemento real del DOM</td></tr>
+  <tr><td>④</td><td><code>Renderer2</code></td><td>Herramienta de Angular para <b>modificar el DOM de forma segura</b>: <code>setStyle</code>, <code>removeStyle</code>, <code>createElement</code>, <code>appendChild</code>, <code>removeChild</code>. Es mejor que tocar <code>nativeElement.style</code> a mano</td></tr>
+  <tr><td>⑤</td><td><code>@HostListener('evento')</code></td><td>Escucha un evento del elemento <b>anfitrión</b> (host = el elemento que tiene la directiva): <code>click</code>, <code>mouseenter</code>, <code>input</code>, <code>keydown</code>, <code>error</code>…</td></tr>
+  <tr><td>⑥</td><td><code>@HostBinding('prop')</code></td><td>Enlaza una propiedad del anfitrión con una variable. En tu <code>ColorFondo</code>: <code>@HostBinding('style.cursor') cursor = 'pointer'</code> pone la manita</td></tr>
+</table>
+
+<h3>Tus directivas de atributo, una frase cada una</h3>
+<table>
+  <tr><th>Directiva</th><th>Qué hace</th><th>Qué usa</th></tr>
+  <tr><td><code>appResaltar</code></td><td>Cambia el fondo al pasar el ratón y lo quita al salir</td><td>HostListener mouseenter/mouseleave + Renderer2</td></tr>
+  <tr><td><code>appMayusculas</code></td><td>Pasa a mayúsculas lo que escribes en un input</td><td>HostListener <code>input</code> + <code>$event</code></td></tr>
+  <tr><td><code>appSoloNumeros</code></td><td>Bloquea las teclas que no son números (y limpia lo que pegas)</td><td>HostListener <code>keydown</code> y <code>paste</code> + <code>preventDefault()</code></td></tr>
+  <tr><td><code>appTooltip</code></td><td>Crea un globo de texto al pasar el ratón</td><td>Renderer2 <code>createElement</code> + <code>setStyle</code> + <code>appendChild</code> / <code>removeChild</code></td></tr>
+  <tr><td><code>appCopiar</code></td><td>Al hacer clic copia un texto al portapapeles y muestra "¡Copiado!" en verde</td><td>HostListener click + <code>navigator.clipboard</code> + <code>setTimeout</code></td></tr>
+  <tr><td><code>appColorFondo</code></td><td>Al hacer clic en un botón pinta el cuadrado con su color</td><td>2 <code>@Input</code> (color y <code>cuadro</code>) + HostBinding + Renderer2</td></tr>
+  <tr><td><code>appImagenPorDefecto</code></td><td>Si una imagen falla al cargar, pone otra de reserva</td><td>HostListener <code>error</code></td></tr>
+</table>
+<div class="file">En <code>imagenpordefecto.ts</code> el selector y el input se llaman igual (<code>appImagenPorDefecto</code>), así el valor del atributo llega al input. Si no se pone valor usa <code>/img/alumnos/sin-foto.svg</code>.</div>
+
+<h3>Directivas estructurales (las más difíciles)</h3>
+<p>No cambian el aspecto: <b>deciden si un trozo de HTML existe o no, o cuántas veces se repite</b>. Se usan con <b>asterisco</b>:</p>
+<pre><code>&lt;p *appMostrarSi="hayStock"&gt;Quedan unidades&lt;/p&gt;
+&lt;li *appRepetir="3; let i = index"&gt;Fila {{ i }}&lt;/li&gt;</code></pre>
+<p>El <code>*</code> hace que Angular convierta ese elemento en una <b>plantilla</b> (<code>&lt;ng-template&gt;</code>) que no se pinta sola. La directiva decide cuándo y cuántas veces pintarla.</p>
+<table>
+  <tr><th>Pieza</th><th>Qué es (fácil)</th></tr>
+  <tr><td><code>TemplateRef</code></td><td>El <b>molde</b>: el trozo de HTML que lleva el <code>*</code></td></tr>
+  <tr><td><code>ViewContainerRef</code></td><td>El <b>hueco</b> donde se colocan las copias del molde</td></tr>
+  <tr><td><code>vcr.createEmbeddedView(tpl)</code></td><td>Pinta una copia del molde en el hueco</td></tr>
+  <tr><td><code>vcr.clear()</code></td><td>Vacía el hueco (quita todo)</td></tr>
+  <tr><td><code>@Input() set appX(valor)</code></td><td>Un <b>setter</b>: se ejecuta cada vez que cambia el valor, y ahí decides pintar o quitar</td></tr>
+</table>
+<div class="file">directivas/mostrarsi.ts (tuyo): es como un @if casero</div>
+<pre><code>@Input() set appMostrarSi(condicion: boolean) {
+  if (condicion && !this.visible) {
+    this.vcr.createEmbeddedView(this.tpl);   // si es true y no estaba → lo pinto
+    this.visible = true;
+  } else if (!condicion && this.visible) {
+    this.vcr.clear();                        // si es false y estaba → lo quito
+    this.visible = false;
+  }
+}</code></pre>
+<p><code>appRepetir</code> es como un <code>@for</code> casero: hace <code>clear()</code> y luego <code>createEmbeddedView</code> tantas veces como el número que recibe, pasando <code>{ index: i }</code> para poder usar <code>let i = index</code>.</p>
+
+<h3>Tu Control2 explicado (directiva + componente en el mismo clic)</h3>
+<ol>
+  <li><code>&lt;div class="card-info" #cuadro&gt;</code>: <code>#cuadro</code> le pone nombre al cuadrado.</li>
+  <li>Cada botón tiene <code>appColorFondo="#e11d48"</code> (su color) y <code>[cuadro]="cuadro"</code> (le paso el cuadrado a la directiva).</li>
+  <li>Al hacer clic pasan <b>dos cosas a la vez</b>:
+    <ul>
+      <li>El <code>@HostListener('click')</code> de la <b>directiva</b> pinta el cuadrado con <code>renderer.setStyle</code>.</li>
+      <li>El <code>(click)="seleccionarColor(...)"</code> del <b>componente</b> guarda el nombre y añade el código a la lista <code>coloresPulsados</code>, que se pinta con <code>@for</code>.</li>
+    </ul>
+  </li>
+</ol>
+<div class="profe"><b>"¿Por qué el pintado lo hace la directiva y no el componente?"</b><br>
+"Porque pintar un elemento es un <b>comportamiento visual reutilizable</b>: la directiva la puedo pegar a cualquier botón y funciona igual. El componente se encarga de los <b>datos</b> (el nombre y la lista de colores). Así cada clase tiene una sola responsabilidad. Además uso <code>Renderer2</code> en vez de tocar el DOM a mano, que es la forma recomendada por Angular."</div>
+
+<div class="profe"><b>"¿Diferencia entre directiva y servicio?"</b><br>
+"La directiva se pega a un elemento del HTML y cambia cómo se ve o se comporta ese elemento. El servicio no tiene nada que ver con el HTML: guarda datos o lógica que comparten varios componentes. La directiva usa <code>@Directive</code> y el servicio <code>@Injectable</code>."</div>
+
+<!-- ============ 13 ============ -->
+<h2 id="defensa"><span>13</span>Cómo defender código hecho con IA</h2>
+<p>El profe quiere ver que <b>entiendes</b> lo que entregas. Para cada cosa usa esta plantilla:</p>
+<div class="ok"><b>QUÉ</b> es → <b>POR QUÉ</b> lo he usado aquí → <b>QUÉ PASARÍA</b> si no lo pongo / alternativa.</div>
+<p>Ejemplo: "Esto es un <b>servicio</b> con <code>providedIn: 'root'</code>. Lo uso porque el listado lo necesitan dos páginas y así hay una sola copia de los datos. Si pusiera la lista en cada componente, los cambios de uno no se verían en el otro."</p>
+
+<h3>Antes de entregar, repásate estas preguntas sobre TU ejercicio</h3>
+<ul>
+  <li>¿Qué hace cada <code>import</code> del <code>.ts</code> y cada cosa del array <code>imports</code>?</li>
+  <li>¿Qué variables tiene la clase y dónde se usan en el HTML?</li>
+  <li>¿Qué método se ejecuta al pulsar cada botón?</li>
+  <li>¿Hay un servicio? ¿Por qué es <code>root</code>? ¿Cuándo se crea?</li>
+  <li>¿Hay una directiva? ¿Es de atributo o estructural? ¿Qué evento escucha?</li>
+  <li>¿Qué pasa en el ciclo de vida cuando entro y salgo de esa página?</li>
+  <li>Si la IA ha puesto algo que no entiendes (por ejemplo, una expresión regular como <code>/^\d$/</code>), <b>pregúntale a la IA qué hace</b> o quítalo si no lo necesitas.</li>
+</ul>
+
+<p style="text-align:center;margin-top:32px;font-size:18px"><b>Mucha suerte esta tarde. Lo tienes.</b></p>
+</main>
+</body>
+</html>

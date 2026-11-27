@@ -1,0 +1,5 @@
+@if (mapUrl(); as url) {
+<iframe class="mapa-iframe" [src]="url" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+} @else {
+<p class="text-center text-gray-500 py-4">No hay coordenadas para mostrar el mapa</p>
+}

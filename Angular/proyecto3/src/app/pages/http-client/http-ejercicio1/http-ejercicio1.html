@@ -1,0 +1,60 @@
+<div class="flex flex-wrap -mx-3 mb-5">
+  <div class="w-full max-w-full px-3 mb-6 mx-auto">
+    <div class="relative flex flex-col min-w-0 rounded-[.95rem] border border-dashed border-stone-200 bg-white m-5">
+      <div class="flex-auto block py-8 px-9">
+        <div class="mb-9">
+          <h1 class="mb-2 text-[1.75rem] font-semibold text-dark">Our Executive Team</h1>
+          <span class="text-[1.15rem] font-medium text-muted">Meet our talented team, a dynamic group of experts driven by passion and innovation.</span>
+        </div>
+
+        <!-- Recorremos los usuarios que han llegado de la API -->
+        <div class="flex flex-wrap w-full">
+          @for (usuario of respuesta()?.results; track $index) {
+          <div class="flex flex-col mr-5 text-center mb-11 lg:mr-16">
+            <img class="inline-block rounded-[.95rem] w-[150px] h-[150px] cursor-pointer mb-4"
+              [src]="usuario.picture.large" [alt]="usuario.name.first" (click)="abrirModal(usuario)">
+            <p class="text-dark font-semibold text-[1.25rem] cursor-pointer hover:text-primary" (click)="abrirModal(usuario)">
+              {{ usuario.name.title }} {{ usuario.name.first }} {{ usuario.name.last }}
+            </p>
+            <span class="block font-medium text-muted">{{ usuario.email }}</span>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: solo se pinta si hay un usuario seleccionado -->
+@if (seleccionado()) {
+<div class="fixed inset-0 z-[999] grid h-screen w-screen place-items-center bg-black/60">
+  <div class="relative m-4 w-full max-w-md rounded-lg bg-white shadow-sm">
+
+    <div class="flex items-start justify-between p-4 border-b border-slate-100">
+      <div>
+        <h5 class="text-xl font-medium text-slate-800">
+          {{ seleccionado()?.name?.title }} {{ seleccionado()?.name?.first }} {{ seleccionado()?.name?.last }}
+        </h5>
+        <p class="text-slate-500 text-sm">{{ seleccionado()?.email }}</p>
+      </div>
+      <button (click)="cerrarModal()" class="h-8 w-8 rounded-lg text-slate-500 hover:bg-slate-200" type="button">X</button>
+    </div>
+
+    <div class="px-4 pb-4">
+      <div class="flex justify-center pt-4">
+        <img [src]="seleccionado()?.picture?.large" class="w-24 h-24 rounded-full shadow-md">
+      </div>
+      <div class="mt-4 space-y-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">
+        <p><b>Teléfono:</b> {{ seleccionado()?.phone }}</p>
+        <p><b>Género:</b> {{ seleccionado()?.gender }}</p>
+        <p><b>Nacionalidad:</b> {{ seleccionado()?.nat }}</p>
+      </div>
+      <button (click)="cerrarModal()" type="button"
+        class="w-full mt-4 rounded-md py-2 px-4 text-sm text-white bg-slate-800 hover:bg-slate-700">
+        Cerrar
+      </button>
+    </div>
+
+  </div>
+</div>
+}
