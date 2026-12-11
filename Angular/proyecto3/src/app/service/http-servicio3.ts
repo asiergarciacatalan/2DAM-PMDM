@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, forkJoin, map } from 'rxjs';
+import { Observable, combineLatest, map } from 'rxjs';
 import { Interfaz3, ProductoCard } from '../model/interfaz3';
 
 @Injectable({
@@ -17,9 +17,10 @@ export class HttpServicio3 {
   // ---------- TAREA VOLUNTARIA: traducción ----------
 
   // Traduce todos los productos.
-  // forkJoin lanza todas las peticiones a la vez y emite cuando terminan todas.
+  // combineLatest lanza todas las peticiones a la vez y emite el array (en el mismo orden)
+  // cuando todas han respondido. Como cada petición HTTP emite una sola vez, solo emite una vez.
   traducirProductos(productos: ProductoCard[], idioma: string): Observable<ProductoCard[]> {
-    return forkJoin(productos.map(producto => this.traducirProducto(producto, idioma)));
+    return combineLatest(productos.map(producto => this.traducirProducto(producto, idioma)));
   }
 
   // Traduce el título y la descripción de un producto con Google Translate (no necesita API key).

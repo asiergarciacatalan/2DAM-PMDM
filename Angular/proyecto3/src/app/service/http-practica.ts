@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, forkJoin, map, of, tap } from 'rxjs';
+import { Observable, map, tap } from 'rxjs';
 import { Character, CharacterConPuntos, RickAndMortyResponse } from '../model/interfaz-practica';
 
 @Injectable({
@@ -13,25 +13,18 @@ export class HttpPracticaServicio {
   // Aquí guardamos las votaciones: un objeto por personaje con su id y sus puntos
   ranking = signal<{ id: number, puntos: number }[]>([{ id: 0, puntos: 0 }]);
 
-  // Petición a la API: listado de personajes de una página
-  getCharacters(page: number = 1): Observable<RickAndMortyResponse<Character[]>> {
-    return this.http.get<RickAndMortyResponse<Character[]>>(`${this.baseUrl}/character?page=${page}`);
-  }
-
-  // Une el array de personajes (API) con el array de votaciones (ranking)
-  // - forkJoin: espera a que terminen los dos Observables y nos da los dos resultados juntos
+  // Pide los personajes a la API y a cada uno le añade sus puntos del ranking
+  // - http.get: hace la petición y devuelve un Observable
   // - tap: solo para ver por consola lo que llega (no modifica nada)
   // - map: a cada personaje le añadimos sus puntos -> CharacterConPuntos
-  getPersonajesConPuntos(): Observable<CharacterConPuntos[]> {
-    return forkJoin({
-      respuesta: this.getCharacters(),
-      votos: of(this.ranking())
-    }).pipe(
-      tap(datos => console.log('Personajes y votos recibidos:', datos)),
-      map(({ respuesta, votos }) =>
+  //   (el ranking es un signal, así que lo leemos directamente con this.ranking())
+  getPersonajesConPuntos(page: number = 1): Observable<CharacterConPuntos[]> {
+    return this.http.get<RickAndMortyResponse<Character[]>>(`${this.baseUrl}/character?page=${page}`).pipe(
+      tap(respuesta => console.log('Personajes recibidos:', respuesta)),
+      map(respuesta =>
         respuesta.results.map(personaje => ({
           ...personaje,
-          puntos: votos.find(v => v.id === personaje.id)?.puntos ?? 0
+          puntos: this.ranking().find(v => v.id === personaje.id)?.puntos ?? 0
         }))
       )
     );
